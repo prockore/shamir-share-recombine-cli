@@ -9,3 +9,6 @@ from hashlib import sha256
 from typing import Iterable, List, Sequence, Tuple
 
 SHEET_PREFIX = "SHR1"
+CHECKSUM_BYTES = 2
+
+
