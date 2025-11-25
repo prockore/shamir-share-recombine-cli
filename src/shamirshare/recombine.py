@@ -24,3 +24,15 @@ def _gf_mul(a: int, b: int) -> int:
     return result & 0xFF
 
 
+def _gf_inv(a: int) -> int:
+    if a == 0:
+        raise ZeroDivisionError("no inverse for zero in GF(256)")
+    result, base, exp = 1, a, 254
+    while exp:
+        if exp & 1:
+            result = _gf_mul(result, base)
+        base = _gf_mul(base, base)
+        exp >>= 1
+    return result
+
+
