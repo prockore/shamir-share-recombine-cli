@@ -43,3 +43,17 @@ def _eval_poly(coefficients: Sequence[int], x: int) -> int:
     return value
 
 
+def _interpolate(points: Sequence[Tuple[int, int]]) -> int:
+    total = 0
+    for i, (xi, yi) in enumerate(points):
+        numerator = 1
+        denominator = 1
+        for j, (xj, _) in enumerate(points):
+            if i == j:
+                continue
+            numerator = _gf_mul(numerator, xj)
+            denominator = _gf_mul(denominator, xi ^ xj)
+        total ^= _gf_mul(yi, _gf_mul(numerator, _gf_inv(denominator)))
+    return total
+
+
