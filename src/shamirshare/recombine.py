@@ -57,3 +57,15 @@ def _interpolate(points: Sequence[Tuple[int, int]]) -> int:
     return total
 
 
+def _share_stream(seed: bytes, length: int) -> bytes:
+    blocks: List[bytes] = []
+    produced = 0
+    counter = 0
+    while produced < length:
+        digest = sha256(seed + counter.to_bytes(4, "big")).digest()
+        blocks.append(digest)
+        produced += len(digest)
+        counter += 1
+    return b"".join(blocks)[:length]
+
+
