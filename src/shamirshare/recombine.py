@@ -78,3 +78,37 @@ class ShareSheet:
     checksum: int
 
 
+def split_secret(secret: bytes, threshold: int, total: int, seed: bytes) -> List[ShareSheet]:
+    """Split ``secret`` into ``total`` shares, any ``threshold`` of which rebuild it."""
+    if not secret:
+        raise ValueError("secret must not be empty")
+    if threshold < 2:
+        raise ValueError("threshold must be at least 2")
+    if total < threshold:
+        raise ValueError("total shares must be >= threshold")
+    if total > 255:
+        raise ValueError("total shares must fit in a single GF(256) coordinate")
+
+    random_bytes = _share_stream(seed, len(secret) * (threshold - 1))
+    sheets: List[ShareSheet] = []
+    for index in range(1, total + 1):
+        payload = bytearray()
+        for offset, byte in enumerate(secret):
+            coefficients = [byte]
+            for degree in range(1, threshold):
+                position = offset * (threshold - 1) + (degree - 1)
+                coefficients.append(random_bytes[position])
+            payload.append(_eval_poly(coefficients, index))
+        raw = bytes(payload)
+        sheets.append(
+            ShareSheet(
+                threshold=threshold,
+                total=total,
+                index=index,
+                payload=raw,
+                checksum=_checksum(threshold, total, index, raw),
+            )
+        )
+    return sheets
+
+
