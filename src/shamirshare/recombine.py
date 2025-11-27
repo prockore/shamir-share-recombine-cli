@@ -118,3 +118,16 @@ def _checksum(threshold: int, total: int, index: int, payload: bytes) -> int:
     return int.from_bytes(digest[:CHECKSUM_BYTES], "big")
 
 
+def encode_share(sheet: ShareSheet) -> str:
+    """Render a share sheet as a single human-readable line."""
+    body = sheet.payload.hex()
+    return "{prefix} {threshold} {total} {index} {checksum:04x} {body}".format(
+        prefix=SHEET_PREFIX,
+        threshold=sheet.threshold,
+        total=sheet.total,
+        index=sheet.index,
+        checksum=sheet.checksum,
+        body=body,
+    )
+
+
