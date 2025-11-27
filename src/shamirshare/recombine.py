@@ -131,3 +131,29 @@ def encode_share(sheet: ShareSheet) -> str:
     )
 
 
+def parse_share(line: str) -> ShareSheet:
+    """Parse and verify a share sheet produced by :func:`encode_share`."""
+    parts = line.strip().split()
+    if len(parts) != 6 or parts[0] != SHEET_PREFIX:
+        raise ValueError("malformed share sheet")
+    try:
+        threshold = int(parts[1])
+        total = int(parts[2])
+        index = int(parts[3])
+        checksum = int(parts[4], 16)
+        payload = bytes.fromhex(parts[5])
+    except ValueError as exc:
+        raise ValueError("malformed share sheet") from exc
+    if not 2 <= threshold <= total <= 255 or not 1 <= index <= total:
+        raise ValueError("share sheet header out of range")
+    if _checksum(threshold, total, index, payload) != checksum:
+        raise ValueError("share sheet checksum mismatch")
+    return ShareSheet(
+        threshold=threshold,
+        total=total,
+        index=index,
+        payload=payload,
+        checksum=checksum,
+    )
+
+
