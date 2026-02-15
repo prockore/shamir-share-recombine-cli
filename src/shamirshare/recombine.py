@@ -157,3 +157,28 @@ def parse_share(line: str) -> ShareSheet:
     )
 
 
+def combine_shares(sheets: Iterable[ShareSheet]) -> bytes:
+    """Rebuild the original secret from at least ``threshold`` distinct shares."""
+    collected = list(sheets)
+    if not collected:
+        raise ValueError("at least one share is required")
+    threshold = collected[0].threshold
+    total = collected[0].total
+    for sheet in collected:
+        if sheet.threshold != threshold or sheet.total != total:
+            raise ValueError("shares come from different splits")
+    if len(collected) < threshold:
+        raise ValueError("not enough shares to reach the threshold")
+    indices = [sheet.index for sheet in collected]
+    if len(set(indices)) != len(indices):
+        raise ValueError("duplicate share indices")
+    length = len(collected[0].payload)
+    if any(len(sheet.payload) != length for sheet in collected):
+        raise ValueError("shares have inconsistent payload lengths")
+
+    chosen = collected[:threshold]
+    secret = bytearray()
+    for offset in range(length):
+        points = [(sheet.index, sheet.payload[offset]) for sheet in chosen]
+        secret.append(_interpolate(points))
+    return bytes(secret)
