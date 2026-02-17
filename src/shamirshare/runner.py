@@ -53,3 +53,29 @@ def _cmd_verify(args: argparse.Namespace) -> int:
     return 1 if failures else 0
 
 
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="shamir-share",
+        description="Split a seed phrase or key into K-of-N shares and rebuild it offline.",
+    )
+    sub = parser.add_subparsers(dest="command")
+
+    split = sub.add_parser("split", help="split a secret into threshold shares")
+    split.add_argument("--secret", required=True, help="secret text to split")
+    split.add_argument("--threshold", type=int, required=True, help="shares needed to rebuild")
+    split.add_argument("--total", type=int, required=True, help="total shares to produce")
+    split.add_argument("--seed", help="deterministic seed text for share derivation")
+    split.add_argument("--out", help="write encoded sheets to this file")
+    split.set_defaults(func=_cmd_split)
+
+    combine = sub.add_parser("combine", help="rebuild a secret from share sheets")
+    combine.add_argument("--shares", required=True, help="file with one share sheet per line")
+    combine.set_defaults(func=_cmd_combine)
+
+    verify = sub.add_parser("verify", help="check share sheets for corruption")
+    verify.add_argument("--shares", required=True, help="file with one share sheet per line")
+    verify.set_defaults(func=_cmd_verify)
+
+    return parser
+
+
