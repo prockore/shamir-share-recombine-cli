@@ -79,3 +79,16 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if not getattr(args, "command", None):
+        parser.print_help()
+        return 2
+    try:
+        return args.func(args)
+    except (OSError, ValueError) as exc:
+        print("error: {0}".format(exc), file=sys.stderr)
+        return 1
+
+
