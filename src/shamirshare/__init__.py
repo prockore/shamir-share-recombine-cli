@@ -10,3 +10,11 @@ from .recombine import (
 
 __version__ = "0.1.0"
 
+__all__ = [
+    "ShareSheet",
+    "__version__",
+    "combine_shares",
+    "encode_share",
+    "parse_share",
+    "split_secret",
+]
