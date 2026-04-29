@@ -7,3 +7,6 @@ from shamirshare.recombine import (
     split_secret,
 )
 
+SEED = b"deterministic-test-seed"
+
+
