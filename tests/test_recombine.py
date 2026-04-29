@@ -10,3 +10,4 @@ from shamirshare.recombine import (
 SEED = b"deterministic-test-seed"
 
 
+class RecombineTests(unittest.TestCase):
