@@ -37,3 +37,5 @@ class RecombineTests(unittest.TestCase):
             combine_shares(sheets[:2])
 
 
+if __name__ == "__main__":
+    unittest.main()
