@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shamir-share-recombine-cli"
+version = "1.0.0"
+description = "Offline seed phrase splitting and recombining with K-of-N threshold shares"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+shamir-share = "shamirshare.runner:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
