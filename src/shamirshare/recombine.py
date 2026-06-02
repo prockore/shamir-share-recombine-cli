@@ -8,3 +8,8 @@ from dataclasses import dataclass
 from hashlib import sha256
 from typing import Iterable, List, Sequence, Tuple
 
+SHEET_PREFIX = "SHR1"
+CHECKSUM_BYTES = 2
+
+
+def _gf_mul(a: int, b: int) -> int:
