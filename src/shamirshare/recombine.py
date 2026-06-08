@@ -13,3 +13,8 @@ CHECKSUM_BYTES = 2
 
 
 def _gf_mul(a: int, b: int) -> int:
+    result = 0
+    while b:
+        if b & 1:
+            result ^= a
+        b >>= 1
