@@ -18,3 +18,8 @@ def _gf_mul(a: int, b: int) -> int:
         if b & 1:
             result ^= a
         b >>= 1
+        a <<= 1
+        if a & 0x100:
+            a ^= 0x11B
+    return result & 0xFF
+
