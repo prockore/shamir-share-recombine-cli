@@ -17,3 +17,8 @@ def _seed_bytes(seed_text: Optional[str]) -> bytes:
     if seed_text:
         return seed_text.encode("utf-8")
     return sha256(b"shamir-share-default-seed").digest()
+
+
+def _cmd_split(args: argparse.Namespace) -> int:
+    secret = args.secret.encode("utf-8")
+    sheets = split_secret(secret, args.threshold, args.total, _seed_bytes(args.seed))
