@@ -22,3 +22,8 @@ def _seed_bytes(seed_text: Optional[str]) -> bytes:
 def _cmd_split(args: argparse.Namespace) -> int:
     secret = args.secret.encode("utf-8")
     sheets = split_secret(secret, args.threshold, args.total, _seed_bytes(args.seed))
+    encoded = [encode_share(sheet) for sheet in sheets]
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(encoded) + "\n")
+    for line in encoded:
