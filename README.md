@@ -16,3 +16,5 @@ Recombination collects the required number of sheets, interpolates the polynomia
 - Repair path for missing mnemonic entries, reporting the offending index.
 - Pure Python standard library; no network access at any point.
 
+<img src="screenshots/shamir-share-windows-0564c4.jpg" width="660" alt="Shamir Share Recombine CLI — Offline Seed Phrase Splitting Windows">
+
