@@ -8,3 +8,11 @@ Each sheet is a threshold share of the seed bytes, evaluated as a polynomial ove
 
 Recombination collects the required number of sheets, interpolates the polynomial at zero, and recovers the original seed bytes. The recovered bytes are then validated against the BIP39 wordlist and a SHA-256 checksum; a mismatch reports the failing index rather than silently emitting a corrupt mnemonic. Field arithmetic uses an exponentiation-based inverse (`_gf_inv`, exponent 254) and Horner evaluation (`_eval_poly`), so all operations stay inside pure Python integer math with no external crypto dependency.
 
+## Release Highlights
+
+- Deterministic GF(256) splitting and recombination, reproducible from the same seed stream.
+- `SHR1` sheet format with index, threshold, payload, and trailing two-byte checksum.
+- BIP39 wordlist validation plus SHA-256 checksum verification on recovered phrases.
+- Repair path for missing mnemonic entries, reporting the offending index.
+- Pure Python standard library; no network access at any point.
+
