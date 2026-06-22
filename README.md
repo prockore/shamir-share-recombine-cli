@@ -20,3 +20,5 @@ Recombination collects the required number of sheets, interpolates the polynomia
 
 <img src="screenshots/shamir-share-linux-b75d11.webp" width="640" alt="Shamir Share Recombine CLI — Offline Seed Phrase Splitting Linux">
 
+<img src="screenshots/shamir-share-macos-1b86f5.png" width="630" alt="Shamir Share Recombine CLI — Offline Seed Phrase Splitting macOS">
+
