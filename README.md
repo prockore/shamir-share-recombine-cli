@@ -22,3 +22,7 @@ Recombination collects the required number of sheets, interpolates the polynomia
 
 <img src="screenshots/shamir-share-macos-1b86f5.png" width="630" alt="Shamir Share Recombine CLI — Offline Seed Phrase Splitting macOS">
 
+## Local Build
+
+Stack: python (py_pkg_tools).
+
