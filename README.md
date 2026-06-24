@@ -39,3 +39,5 @@ tests/__init__.py
 tests/test_recombine.py
 ```
 
+Local build and test commands:
+
