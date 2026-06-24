@@ -28,3 +28,14 @@ Stack: python (py_pkg_tools).
 
 Project structure:
 
+```text
+.gitignore
+pyproject.toml
+setup.cfg
+src/shamirshare/__init__.py
+src/shamirshare/recombine.py
+src/shamirshare/runner.py
+tests/__init__.py
+tests/test_recombine.py
+```
+
