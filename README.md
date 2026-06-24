@@ -26,3 +26,5 @@ Recombination collects the required number of sheets, interpolates the polynomia
 
 Stack: python (py_pkg_tools).
 
+Project structure:
+
