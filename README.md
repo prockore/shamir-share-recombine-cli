@@ -41,3 +41,8 @@ tests/test_recombine.py
 
 Local build and test commands:
 
+```sh
+python3 -m compileall -q .
+python3 -m unittest discover -s tests -v
+```
+
