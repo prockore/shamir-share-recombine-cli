@@ -23,3 +23,8 @@ def _gf_mul(a: int, b: int) -> int:
             a ^= 0x11B
     return result & 0xFF
 
+
+def _gf_inv(a: int) -> int:
+    if a == 0:
+        raise ZeroDivisionError("no inverse for zero in GF(256)")
+    result, base, exp = 1, a, 254
