@@ -7,3 +7,8 @@ from shamirshare.recombine import (
     split_secret,
 )
 
+SEED = b"deterministic-test-seed"
+
+
+class RecombineTests(unittest.TestCase):
+    def test_threshold_subset_rebuilds_secret(self):
