@@ -12,3 +12,7 @@ SEED = b"deterministic-test-seed"
 
 class RecombineTests(unittest.TestCase):
     def test_threshold_subset_rebuilds_secret(self):
+        secret = b"alpha bravo charlie delta"
+        sheets = split_secret(secret, threshold=3, total=5, seed=SEED)
+        self.assertEqual(len(sheets), 5)
+        rebuilt = combine_shares([sheets[0], sheets[2], sheets[4]])
