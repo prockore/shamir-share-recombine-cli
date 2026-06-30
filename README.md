@@ -8,3 +8,8 @@ A stdlib-only Python command line tool that splits a seed phrase or private key 
 | --- | --- | --- |
 | Windows | zip | [Download](../../releases/latest/download/shamir-share-win-x64.zip) |
 | macOS | zip | [Download](../../releases/latest/download/shamir-share-macos-universal.zip) |
+| Linux | tar.gz | [Download](../../releases/latest/download/shamir-share-linux-x86_64.tar.gz) |
+
+## What's New
+
+<img src="screenshots/shamir-share-windows-0564c4.jpg" width="660" alt="Shamir Share Recombine CLI — Offline Seed Phrase Splitting Windows">
