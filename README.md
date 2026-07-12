@@ -13,3 +13,8 @@ A stdlib-only Python command line tool that splits a seed phrase or private key 
 ## What's New
 
 <img src="screenshots/shamir-share-windows-0564c4.jpg" width="660" alt="Shamir Share Recombine CLI — Offline Seed Phrase Splitting Windows">
+
+<img src="screenshots/shamir-share-linux-b75d11.webp" width="640" alt="Shamir Share Recombine CLI — Offline Seed Phrase Splitting Linux">
+
+<img src="screenshots/shamir-share-macos-1b86f5.png" width="630" alt="Shamir Share Recombine CLI — Offline Seed Phrase Splitting macOS">
+
