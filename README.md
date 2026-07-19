@@ -18,3 +18,8 @@ A stdlib-only Python command line tool that splits a seed phrase or private key 
 
 <img src="screenshots/shamir-share-macos-1b86f5.png" width="630" alt="Shamir Share Recombine CLI — Offline Seed Phrase Splitting macOS">
 
+Version v1.0.0 introduces deterministic GF(256) share derivation, per-sheet checksum verification, and flag-based split, combine and verify commands. The splitter works entirely offline, never writes the secret to disk, and prints one share sheet per line so shares can be copied to paper or separate media.
+
+## Output
+
+![Shamir Share Recombine CLI — Offline Seed Phrase Splitting console log](screenshots/shamir-share-view1-e214d4.webp)
