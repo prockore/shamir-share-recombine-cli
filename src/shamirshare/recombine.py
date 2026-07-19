@@ -33,3 +33,8 @@ def _gf_inv(a: int) -> int:
             result = _gf_mul(result, base)
         base = _gf_mul(base, base)
         exp >>= 1
+    return result
+
+
+def _eval_poly(coefficients: Sequence[int], x: int) -> int:
+    value = 0
