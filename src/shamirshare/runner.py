@@ -27,3 +27,8 @@ def _cmd_split(args: argparse.Namespace) -> int:
         with open(args.out, "w", encoding="utf-8") as handle:
             handle.write("\n".join(encoded) + "\n")
     for line in encoded:
+        print(line)
+    return 0
+
+
+def _cmd_combine(args: argparse.Namespace) -> int:
