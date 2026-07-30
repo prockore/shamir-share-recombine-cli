@@ -38,3 +38,8 @@ def _gf_inv(a: int) -> int:
 
 def _eval_poly(coefficients: Sequence[int], x: int) -> int:
     value = 0
+    for coefficient in reversed(coefficients):
+        value = _gf_mul(value, x) ^ coefficient
+    return value
+
+
