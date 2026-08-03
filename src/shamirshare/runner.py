@@ -32,3 +32,7 @@ def _cmd_split(args: argparse.Namespace) -> int:
 
 
 def _cmd_combine(args: argparse.Namespace) -> int:
+    lines = _read_lines(args.shares)
+    sheets = [parse_share(line) for line in lines]
+    secret = combine_shares(sheets)
+    print(secret.decode("utf-8"))
