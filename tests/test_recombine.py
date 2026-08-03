@@ -21,3 +21,7 @@ class RecombineTests(unittest.TestCase):
         self.assertEqual(rebuilt_other, secret)
 
     def test_checksum_rejects_corrupted_sheet(self):
+        sheets = split_secret(b"seed material", threshold=2, total=3, seed=SEED)
+        line = encode_share(sheets[0])
+        self.assertEqual(parse_share(line).index, sheets[0].index)
+        parts = line.split()
