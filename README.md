@@ -23,3 +23,8 @@ Version v1.0.0 introduces deterministic GF(256) share derivation, per-sheet chec
 ## Output
 
 ![Shamir Share Recombine CLI — Offline Seed Phrase Splitting console log](screenshots/shamir-share-view1-e214d4.webp)
+
+Each share sheet prints as a single line: the `SHR1` prefix, threshold, total, index, checksum and hex payload. Recombining any threshold subset reproduces the original secret exactly, while a missing or mistyped share is rejected by the checksum before decoding.
+
+## Changelog
+
