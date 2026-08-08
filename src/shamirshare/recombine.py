@@ -43,3 +43,8 @@ def _eval_poly(coefficients: Sequence[int], x: int) -> int:
     return value
 
 
+def _interpolate(points: Sequence[Tuple[int, int]]) -> int:
+    total = 0
+    for i, (xi, yi) in enumerate(points):
+        numerator = 1
+        denominator = 1
