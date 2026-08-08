@@ -41,3 +41,8 @@ def _cmd_combine(args: argparse.Namespace) -> int:
 
 def _cmd_verify(args: argparse.Namespace) -> int:
     lines = _read_lines(args.shares)
+    failures = 0
+    for number, line in enumerate(lines, start=1):
+        try:
+            parse_share(line)
+        except ValueError as exc:
