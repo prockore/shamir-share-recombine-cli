@@ -28,3 +28,8 @@ Each share sheet prints as a single line: the `SHR1` prefix, threshold, total, i
 
 ## Changelog
 
+- v1.0.0: initial release with threshold splitting, share encoding, verification and recombination.
+- v1.0.0: added checksum validation on every share sheet and clear error codes for bad input.
+- v1.0.0: added unit tests covering GF(256) arithmetic and round-trip recombination.
+
+## Local Build
