@@ -46,3 +46,8 @@ def _cmd_verify(args: argparse.Namespace) -> int:
         try:
             parse_share(line)
         except ValueError as exc:
+            failures += 1
+            print("share {0}: invalid ({1})".format(number, exc))
+        else:
+            print("share {0}: ok".format(number))
+    return 1 if failures else 0
