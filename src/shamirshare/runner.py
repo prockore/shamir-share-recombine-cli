@@ -51,3 +51,8 @@ def _cmd_verify(args: argparse.Namespace) -> int:
         else:
             print("share {0}: ok".format(number))
     return 1 if failures else 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="shamir-share",
