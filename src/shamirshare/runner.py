@@ -56,3 +56,7 @@ def _cmd_verify(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="shamir-share",
+        description="Split a seed phrase or key into K-of-N shares and rebuild it offline.",
+    )
+    sub = parser.add_subparsers(dest="command")
+
