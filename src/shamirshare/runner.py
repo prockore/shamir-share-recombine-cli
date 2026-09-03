@@ -60,3 +60,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command")
 
+    split = sub.add_parser("split", help="split a secret into threshold shares")
+    split.add_argument("--secret", required=True, help="secret text to split")
+    split.add_argument("--threshold", type=int, required=True, help="shares needed to rebuild")
+    split.add_argument("--total", type=int, required=True, help="total shares to produce")
+    split.add_argument("--seed", help="deterministic seed text for share derivation")
