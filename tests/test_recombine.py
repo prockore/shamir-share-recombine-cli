@@ -30,3 +30,7 @@ class RecombineTests(unittest.TestCase):
         corrupted = " ".join(parts[:5] + [flipped])
         with self.assertRaises(ValueError):
             parse_share(corrupted)
+
+    def test_insufficient_shares_raise(self):
+        sheets = split_secret(b"another seed", threshold=3, total=4, seed=SEED)
+        with self.assertRaises(ValueError):
