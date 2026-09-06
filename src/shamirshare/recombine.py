@@ -53,3 +53,8 @@ def _interpolate(points: Sequence[Tuple[int, int]]) -> int:
                 continue
             numerator = _gf_mul(numerator, xj)
             denominator = _gf_mul(denominator, xi ^ xj)
+        total ^= _gf_mul(yi, _gf_mul(numerator, _gf_inv(denominator)))
+    return total
+
+
+def _share_stream(seed: bytes, length: int) -> bytes:
