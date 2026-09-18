@@ -46,3 +46,7 @@ python3 -m compileall -q .
 python3 -m unittest discover -s tests -v
 ```
 
+## Output & Diagnostics
+
+The CLI prints the recovered phrase, the checksum status, and any repaired index to stdout. Errors go to stderr with a non-zero exit code.
+
