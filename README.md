@@ -50,3 +50,5 @@ python3 -m unittest discover -s tests -v
 
 The CLI prints the recovered phrase, the checksum status, and any repaired index to stdout. Errors go to stderr with a non-zero exit code.
 
+![Shamir Share Recombine CLI — Offline Seed Phrase Splitting console log](screenshots/shamir-share-view1-e214d4.webp)
+
