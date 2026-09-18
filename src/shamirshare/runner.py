@@ -65,3 +65,8 @@ def build_parser() -> argparse.ArgumentParser:
     split.add_argument("--threshold", type=int, required=True, help="shares needed to rebuild")
     split.add_argument("--total", type=int, required=True, help="total shares to produce")
     split.add_argument("--seed", help="deterministic seed text for share derivation")
+    split.add_argument("--out", help="write encoded sheets to this file")
+    split.set_defaults(func=_cmd_split)
+
+    combine = sub.add_parser("combine", help="rebuild a secret from share sheets")
+    combine.add_argument("--shares", required=True, help="file with one share sheet per line")
