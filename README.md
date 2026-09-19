@@ -54,3 +54,7 @@ The CLI prints the recovered phrase, the checksum status, and any repaired index
 
 ## Diagnostics & FAQ
 
+### Why does recombination fail with a checksum error?
+
+A sheet was mistyped, truncated, or belongs to a different split. The trailing two-byte checksum is checked per sheet before interpolation, so any corrupted entry is rejected early.
+
