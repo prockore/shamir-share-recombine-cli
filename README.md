@@ -52,3 +52,5 @@ The CLI prints the recovered phrase, the checksum status, and any repaired index
 
 ![Shamir Share Recombine CLI — Offline Seed Phrase Splitting console log](screenshots/shamir-share-view1-e214d4.webp)
 
+## Diagnostics & FAQ
+
