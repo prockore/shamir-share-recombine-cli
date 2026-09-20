@@ -58,3 +58,7 @@ The CLI prints the recovered phrase, the checksum status, and any repaired index
 
 A sheet was mistyped, truncated, or belongs to a different split. The trailing two-byte checksum is checked per sheet before interpolation, so any corrupted entry is rejected early.
 
+### What does the GF(256) inverse error mean?
+
+`_gf_inv` raises `ZeroDivisionError` when a share index evaluates to zero. Supply distinct, non-zero sheet indices; duplicate indices cannot be interpolated.
+
