@@ -66,3 +66,7 @@ A sheet was mistyped, truncated, or belongs to a different split. The trailing t
 
 The recovered bytes did not match the BIP39 wordlist. This usually means too few or wrong sheets were combined, or the checksum bytes were altered.
 
+### Can the tool repair a missing mnemonic entry?
+
+Yes. When the remaining words and checksum are consistent, the repair path reports the missing index and reconstructs the entry without network access.
+
