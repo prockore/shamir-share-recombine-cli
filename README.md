@@ -62,3 +62,7 @@ A sheet was mistyped, truncated, or belongs to a different split. The trailing t
 
 `_gf_inv` raises `ZeroDivisionError` when a share index evaluates to zero. Supply distinct, non-zero sheet indices; duplicate indices cannot be interpolated.
 
+### Why is a recovered word flagged as invalid?
+
+The recovered bytes did not match the BIP39 wordlist. This usually means too few or wrong sheets were combined, or the checksum bytes were altered.
+
