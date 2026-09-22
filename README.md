@@ -70,3 +70,8 @@ The recovered bytes did not match the BIP39 wordlist. This usually means too few
 
 Yes. When the remaining words and checksum are consistent, the repair path reports the missing index and reconstructs the entry without network access.
 
+## Revision History
+
+- **v0.7.1** — Checksum validation on recovered phrases, repair reporting for missing entries, deterministic sheet generation.
+- **v0.7.0** — `SHR1` sheet format, GF(256) polynomial evaluation and interpolation.
+
