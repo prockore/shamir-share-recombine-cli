@@ -70,3 +70,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     combine = sub.add_parser("combine", help="rebuild a secret from share sheets")
     combine.add_argument("--shares", required=True, help="file with one share sheet per line")
+    combine.set_defaults(func=_cmd_combine)
+
+    verify = sub.add_parser("verify", help="check share sheets for corruption")
+    verify.add_argument("--shares", required=True, help="file with one share sheet per line")
+    verify.set_defaults(func=_cmd_verify)
