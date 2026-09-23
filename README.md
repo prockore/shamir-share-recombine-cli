@@ -75,3 +75,7 @@ Yes. When the remaining words and checksum are consistent, the repair path repor
 - **v0.7.1** — Checksum validation on recovered phrases, repair reporting for missing entries, deterministic sheet generation.
 - **v0.7.0** — `SHR1` sheet format, GF(256) polynomial evaluation and interpolation.
 
+## Licensing & Notice
+
+Released under the MIT License. See `LICENSE` for the full terms. This is an offline seed split tool; keep every share sheet physically separated and never transmit shares over untrusted channels.
+
