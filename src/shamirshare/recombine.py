@@ -63,3 +63,8 @@ def _share_stream(seed: bytes, length: int) -> bytes:
     counter = 0
     while produced < length:
         digest = sha256(seed + counter.to_bytes(4, "big")).digest()
+        blocks.append(digest)
+        produced += len(digest)
+        counter += 1
+    return b"".join(blocks)[:length]
+
