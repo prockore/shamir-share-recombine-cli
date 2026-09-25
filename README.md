@@ -79,3 +79,5 @@ Yes. When the remaining words and checksum are consistent, the repair path repor
 
 Released under the MIT License. See `LICENSE` for the full terms. This is an offline seed split tool; keep every share sheet physically separated and never transmit shares over untrusted channels.
 
+Run this shamir secret sharing cli entirely on your own machine. It is a compact shamir secret sharing tool with no network calls, and the sheet format is intentionally simpler than a full slip39 cli. Treat it as a practical shamir backup crypto aid for air-gapped recovery, not a replacement for a hardware wallet.
+
