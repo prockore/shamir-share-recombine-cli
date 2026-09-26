@@ -81,3 +81,4 @@ Released under the MIT License. See `LICENSE` for the full terms. This is an off
 
 Run this shamir secret sharing cli entirely on your own machine. It is a compact shamir secret sharing tool with no network calls, and the sheet format is intentionally simpler than a full slip39 cli. Treat it as a practical shamir backup crypto aid for air-gapped recovery, not a replacement for a hardware wallet.
 
+The shamir secret sharing cli never contacts a network and writes nothing outside the working directory.
