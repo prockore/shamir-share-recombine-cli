@@ -68,3 +68,8 @@ def _share_stream(seed: bytes, length: int) -> bytes:
         counter += 1
     return b"".join(blocks)[:length]
 
+
+@dataclass(frozen=True)
+class ShareSheet:
+    threshold: int
+    total: int
