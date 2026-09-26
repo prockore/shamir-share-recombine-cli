@@ -73,3 +73,8 @@ def _share_stream(seed: bytes, length: int) -> bytes:
 class ShareSheet:
     threshold: int
     total: int
+    index: int
+    payload: bytes
+    checksum: int
+
+
