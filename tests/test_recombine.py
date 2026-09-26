@@ -34,3 +34,8 @@ class RecombineTests(unittest.TestCase):
     def test_insufficient_shares_raise(self):
         sheets = split_secret(b"another seed", threshold=3, total=4, seed=SEED)
         with self.assertRaises(ValueError):
+            combine_shares(sheets[:2])
+
+
+if __name__ == "__main__":
+    unittest.main()
