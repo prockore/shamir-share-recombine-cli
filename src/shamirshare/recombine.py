@@ -78,3 +78,8 @@ class ShareSheet:
     checksum: int
 
 
+def split_secret(secret: bytes, threshold: int, total: int, seed: bytes) -> List[ShareSheet]:
+    """Split ``secret`` into ``total`` shares, any ``threshold`` of which rebuild it."""
+    if not secret:
+        raise ValueError("secret must not be empty")
+    if threshold < 2:
