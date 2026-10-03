@@ -33,3 +33,8 @@ Each share sheet prints as a single line: the `SHR1` prefix, threshold, total, i
 - v1.0.0: added unit tests covering GF(256) arithmetic and round-trip recombination.
 
 ## Local Build
+
+```
+pyproject.toml
+setup.cfg
+src/shamirshare/__init__.py
