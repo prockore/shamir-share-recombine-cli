@@ -75,3 +75,8 @@ def build_parser() -> argparse.ArgumentParser:
     verify = sub.add_parser("verify", help="check share sheets for corruption")
     verify.add_argument("--shares", required=True, help="file with one share sheet per line")
     verify.set_defaults(func=_cmd_verify)
+
+    return parser
+
+
+def main(argv: Optional[List[str]] = None) -> int:
