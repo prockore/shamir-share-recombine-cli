@@ -38,3 +38,8 @@ Each share sheet prints as a single line: the `SHR1` prefix, threshold, total, i
 pyproject.toml
 setup.cfg
 src/shamirshare/__init__.py
+src/shamirshare/recombine.py
+src/shamirshare/runner.py
+tests/test_recombine.py
+```
+
