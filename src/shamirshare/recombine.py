@@ -97,3 +97,8 @@ def split_secret(secret: bytes, threshold: int, total: int, seed: bytes) -> List
             coefficients = [byte]
             for degree in range(1, threshold):
                 position = offset * (threshold - 1) + (degree - 1)
+                coefficients.append(random_bytes[position])
+            payload.append(_eval_poly(coefficients, index))
+        raw = bytes(payload)
+        sheets.append(
+            ShareSheet(
