@@ -102,3 +102,8 @@ def split_secret(secret: bytes, threshold: int, total: int, seed: bytes) -> List
         raw = bytes(payload)
         sheets.append(
             ShareSheet(
+                threshold=threshold,
+                total=total,
+                index=index,
+                payload=raw,
+                checksum=_checksum(threshold, total, index, raw),
