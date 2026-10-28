@@ -107,3 +107,8 @@ def split_secret(secret: bytes, threshold: int, total: int, seed: bytes) -> List
                 index=index,
                 payload=raw,
                 checksum=_checksum(threshold, total, index, raw),
+            )
+        )
+    return sheets
+
+
