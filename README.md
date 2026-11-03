@@ -43,3 +43,8 @@ src/shamirshare/runner.py
 tests/test_recombine.py
 ```
 
+Run the test suite with `python3 -m unittest discover -s tests -v` and byte-compile the package with `python3 -m compileall -q .`. No third-party packages are required; Python 3.9 or newer is sufficient.
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
