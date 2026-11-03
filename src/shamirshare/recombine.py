@@ -112,3 +112,8 @@ def split_secret(secret: bytes, threshold: int, total: int, seed: bytes) -> List
     return sheets
 
 
+def _checksum(threshold: int, total: int, index: int, payload: bytes) -> int:
+    header = bytes([threshold, total, index])
+    digest = sha256(header + payload).digest()
+    return int.from_bytes(digest[:CHECKSUM_BYTES], "big")
+
