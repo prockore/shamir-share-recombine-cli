@@ -89,3 +89,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         return args.func(args)
     except (OSError, ValueError) as exc:
         print("error: {0}".format(exc), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
