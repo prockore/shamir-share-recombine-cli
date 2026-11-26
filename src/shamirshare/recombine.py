@@ -127,3 +127,8 @@ def encode_share(sheet: ShareSheet) -> str:
         total=sheet.total,
         index=sheet.index,
         checksum=sheet.checksum,
+        body=body,
+    )
+
+
+def parse_share(line: str) -> ShareSheet:
