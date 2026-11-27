@@ -132,3 +132,8 @@ def encode_share(sheet: ShareSheet) -> str:
 
 
 def parse_share(line: str) -> ShareSheet:
+    """Parse and verify a share sheet produced by :func:`encode_share`."""
+    parts = line.strip().split()
+    if len(parts) != 6 or parts[0] != SHEET_PREFIX:
+        raise ValueError("malformed share sheet")
+    try:
