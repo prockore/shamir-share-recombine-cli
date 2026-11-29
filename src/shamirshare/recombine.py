@@ -137,3 +137,8 @@ def parse_share(line: str) -> ShareSheet:
     if len(parts) != 6 or parts[0] != SHEET_PREFIX:
         raise ValueError("malformed share sheet")
     try:
+        threshold = int(parts[1])
+        total = int(parts[2])
+        index = int(parts[3])
+        checksum = int(parts[4], 16)
+        payload = bytes.fromhex(parts[5])
