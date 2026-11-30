@@ -142,3 +142,8 @@ def parse_share(line: str) -> ShareSheet:
         index = int(parts[3])
         checksum = int(parts[4], 16)
         payload = bytes.fromhex(parts[5])
+    except ValueError as exc:
+        raise ValueError("malformed share sheet") from exc
+    if not 2 <= threshold <= total <= 255 or not 1 <= index <= total:
+        raise ValueError("share sheet header out of range")
+    if _checksum(threshold, total, index, payload) != checksum:
