@@ -147,3 +147,8 @@ def parse_share(line: str) -> ShareSheet:
     if not 2 <= threshold <= total <= 255 or not 1 <= index <= total:
         raise ValueError("share sheet header out of range")
     if _checksum(threshold, total, index, payload) != checksum:
+        raise ValueError("share sheet checksum mismatch")
+    return ShareSheet(
+        threshold=threshold,
+        total=total,
+        index=index,
