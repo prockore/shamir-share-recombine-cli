@@ -152,3 +152,8 @@ def parse_share(line: str) -> ShareSheet:
         threshold=threshold,
         total=total,
         index=index,
+        payload=payload,
+        checksum=checksum,
+    )
+
+
