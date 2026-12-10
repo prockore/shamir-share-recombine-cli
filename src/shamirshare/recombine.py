@@ -157,3 +157,8 @@ def parse_share(line: str) -> ShareSheet:
     )
 
 
+def combine_shares(sheets: Iterable[ShareSheet]) -> bytes:
+    """Rebuild the original secret from at least ``threshold`` distinct shares."""
+    collected = list(sheets)
+    if not collected:
+        raise ValueError("at least one share is required")
