@@ -162,3 +162,8 @@ def combine_shares(sheets: Iterable[ShareSheet]) -> bytes:
     collected = list(sheets)
     if not collected:
         raise ValueError("at least one share is required")
+    threshold = collected[0].threshold
+    total = collected[0].total
+    for sheet in collected:
+        if sheet.threshold != threshold or sheet.total != total:
+            raise ValueError("shares come from different splits")
