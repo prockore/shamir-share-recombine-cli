@@ -167,3 +167,8 @@ def combine_shares(sheets: Iterable[ShareSheet]) -> bytes:
     for sheet in collected:
         if sheet.threshold != threshold or sheet.total != total:
             raise ValueError("shares come from different splits")
+    if len(collected) < threshold:
+        raise ValueError("not enough shares to reach the threshold")
+    indices = [sheet.index for sheet in collected]
+    if len(set(indices)) != len(indices):
+        raise ValueError("duplicate share indices")
