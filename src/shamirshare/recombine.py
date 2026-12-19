@@ -177,3 +177,8 @@ def combine_shares(sheets: Iterable[ShareSheet]) -> bytes:
         raise ValueError("shares have inconsistent payload lengths")
 
     chosen = collected[:threshold]
+    secret = bytearray()
+    for offset in range(length):
+        points = [(sheet.index, sheet.payload[offset]) for sheet in chosen]
+        secret.append(_interpolate(points))
+    return bytes(secret)
