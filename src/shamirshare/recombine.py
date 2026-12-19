@@ -172,3 +172,8 @@ def combine_shares(sheets: Iterable[ShareSheet]) -> bytes:
     indices = [sheet.index for sheet in collected]
     if len(set(indices)) != len(indices):
         raise ValueError("duplicate share indices")
+    length = len(collected[0].payload)
+    if any(len(sheet.payload) != length for sheet in collected):
+        raise ValueError("shares have inconsistent payload lengths")
+
+    chosen = collected[:threshold]
