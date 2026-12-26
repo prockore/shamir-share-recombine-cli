@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shamir-share-recombine-cli"
-version = "0.9.0"
+version = "1.0.0"
 description = "Offline seed phrase splitting and recombining with K-of-N threshold shares"
 requires-python = ">=3.9"
 license = { text = "MIT" }
